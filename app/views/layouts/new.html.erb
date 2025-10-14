@@ -1,10 +1,10 @@
 <h1>New Post</h1>
 
-<%= form_with model: Post do |form| %>
+<%= form_with model: @post do |form| %>
   <div>
     <%= form.label :title %><br>
     <%= form.text_field :title %>
-    <% Post.errors.full_messages_for(:title).each do |message| %>
+    <% @post.errors.full_messages_for(:title).each do |message| %>
       <div><%= message %></div>
     <% end %>
   </div>
@@ -12,7 +12,7 @@
   <div>
     <%= form.label :body %><br>
     <%= form.text_area :body %><br>
-    <% Post.errors.full_messages_for(:body).each do |message| %>
+    <% @post.errors.full_messages_for(:body).each do |message| %>
       <div><%= message %></div>
     <% end %>
   </div>
