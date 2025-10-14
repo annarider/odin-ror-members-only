@@ -6,4 +6,6 @@ class User < ApplicationRecord
 
   validates :username, presence: true, on: :update
   validates :username, uniqueness: true, allow_nil: true
+
+  has_many :posts, dependent: :destroy
 end
