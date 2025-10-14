@@ -6,8 +6,7 @@ class PostsController < ApplicationController
   end
 
   def create
-    @post = Post.new(article_params)
-    @post.user = @user.id
+    @post = current_user.posts.build(post_params)
 
     if @post.save
       redirect_to :index
@@ -18,7 +17,7 @@ class PostsController < ApplicationController
 
   private
 
-  def article_params
-    params.require(:article).permit(:title, :body)
+  def post_params
+    params.require(:post).permit(:title, :body)
   end
 end
