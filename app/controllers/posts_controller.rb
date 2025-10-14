@@ -1,5 +1,5 @@
 class PostsController < ApplicationController
-  before_action :require_login
+  before_action :authenticate_user!, only: [:new, :create]
 
   def new
     @post = Post.new
@@ -17,14 +17,6 @@ class PostsController < ApplicationController
   end
 
   private
-
-  def require_login
-    if current_user.logged_in?
-      render :create
-    else
-      redirect_to login_path
-    end
-  end
 
   def article_params
     params.require(:article).permit(:title, :body)
